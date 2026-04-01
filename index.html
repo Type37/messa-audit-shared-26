@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MESSA.org Content Experience Audit | thunder::tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,300;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FF661B;--sl:#333D47;--te:#00ABC7;--go:#FFA300;--cr:#D22630;--st:#999899;--wh:#fff;--of:#F5F4F0;--dk:#272F37;--fh:'Libre Franklin',sans-serif;--fa:'Playfair Display',serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;overflow-y:scroll;height:100%}
+body{font-family:var(--fh);color:var(--sl);background:var(--dk)}
+.slide{scroll-snap-align:start;min-height:100vh;width:100%;display:flex;flex-direction:column;justify-content:center;padding:4rem 6rem;position:relative;overflow:hidden}
+@media(max-width:900px){.slide{padding:2rem 1.5rem}}
+.nb{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(51,61,71,.95);backdrop-filter:blur(8px);padding:.5rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--or)}
+.nb img{height:22px;width:auto}
+.nb .ct{color:var(--te);font-size:.75rem;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.nb .k{color:var(--st);font-size:.7rem;font-weight:400}
+.bg-s{background:var(--sl);color:#fff}.bg-d{background:var(--dk);color:#fff}.bg-w{background:#fff;color:var(--sl)}.bg-o{background:var(--of);color:var(--sl)}.bg-or{background:var(--or);color:#fff}
+.ey{font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem}
+h1{font-family:var(--fh);font-weight:900;font-size:3.2rem;line-height:1.08;margin-bottom:1rem}
+h2{font-family:var(--fh);font-weight:800;font-size:2.1rem;line-height:1.15;margin-bottom:.75rem}
+h3{font-family:var(--fh);font-weight:700;font-size:1.25rem;line-height:1.3;margin-bottom:.5rem}
+.ac{font-family:var(--fa);font-style:italic}
+.sub{font-size:1.1rem;font-weight:300;line-height:1.6;max-width:42rem}
+p,.bd{font-size:.92rem;font-weight:400;line-height:1.65}
+.sm{font-size:.83rem}.xs{font-size:.72rem}.mu{opacity:.6}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.tc6{display:grid;grid-template-columns:3fr 2fr;gap:3rem;align-items:start}
+.tc3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+@media(max-width:900px){.tc,.tc6,.tc3{grid-template-columns:1fr}}
+.cd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:1.25rem}
+.cw{background:#fff;border:1px solid #e5e5e5;padding:1.25rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.fi{border-left:3px solid var(--or);padding:.5rem 1rem;margin-bottom:.5rem;background:rgba(255,102,27,.04);font-size:.88rem;line-height:1.5}
+.fi strong{color:var(--dk)}
+.fix{border-left:3px solid var(--te);padding:.5rem 1rem;margin-bottom:.5rem;background:rgba(0,171,199,.06);font-size:.88rem;line-height:1.5}
+.fix strong{color:var(--te)}
+.tg{display:inline-block;padding:.1rem .4rem;font-size:.62rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-right:.3rem}
+.t1{background:var(--cr);color:#fff}.t2{background:var(--go);color:var(--dk)}.t3{background:var(--te);color:#fff}
+.tt{background:0;border:1px solid var(--te);color:var(--te)}.te{background:0;border:1px solid var(--st);color:var(--st)}.tp{background:0;border:1px solid var(--or);color:var(--or)}
+/* Screenshots */
+.ss{border:1px solid #ccc;background:var(--of);position:relative;overflow:hidden;min-height:100px}
+.ss img{width:100%;height:auto;display:block;position:relative;z-index:2}
+.ss.mob{max-width:200px;border:none;background:transparent}
+.ss .ph{padding:.8rem;text-align:center;position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1}
+.ss .ph .l{font-weight:700;font-size:.7rem;color:var(--sl);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
+.ss .ph .d{font-size:.72rem;color:var(--st)}
+.ss .ph .u{font-size:.62rem;color:var(--te);font-style:italic;word-break:break-all}
+.bg-s .ss,.bg-d .ss{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)}
+.bg-s .ss .ph .l,.bg-d .ss .ph .l{color:#fff}
+/* Mobile screenshots - no frame, images have their own device chrome */
+/* Tables */
+.stb{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.5rem}
+.stb th{text-align:left;font-weight:800;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;padding:.4rem .5rem;border-bottom:2px solid var(--or)}
+.stb td{padding:.4rem .5rem;border-bottom:1px solid #eee}
+.stb .mi{color:var(--cr);font-weight:700}.stb .ok{color:var(--te);font-weight:700}
+/* Wins grid */
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 2rem}
+@media(max-width:900px){.wg{grid-template-columns:1fr}}
+.wi{display:flex;align-items:flex-start;gap:.5rem;padding:.3rem 0}
+.wn{flex-shrink:0;width:1.4rem;height:1.4rem;background:var(--te);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800}
+.wt{font-size:.8rem;line-height:1.35}
+.ak{display:flex;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.88rem}
+.al{font-weight:700;min-width:10rem;color:var(--or)}.ad{color:rgba(255,255,255,.55)}
+.stripe{position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--or)}
+.js{display:flex;align-items:flex-start;gap:.65rem;margin-bottom:.6rem}
+.jn{flex-shrink:0;width:1.8rem;height:1.8rem;border:2px solid var(--or);color:var(--or);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;border-radius:50%}
+.jf .jn{border-color:var(--cr);color:var(--cr)}
+.ag{display:flex;align-items:baseline;gap:.65rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.ag-n{color:var(--or);font-weight:800;font-size:1rem;min-width:1.3rem}
+.ag-t{font-weight:700;font-size:.95rem;color:#fff}
+.ag-s{font-weight:300;font-size:.82rem;color:rgba(255,255,255,.4);margin-left:.2rem}
+/* Nav proposal */
+.nav-col{background:rgba(255,255,255,.06);padding:1rem;border-top:2px solid var(--or)}
+.nav-col h3{color:var(--or);font-size:1rem;margin-bottom:.4rem}
+.nav-col p{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.5}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.slide>*{animation:fu .4s ease-out both}
+.slide>*:nth-child(2){animation-delay:.05s}.slide>*:nth-child(3){animation-delay:.1s}.slide>*:nth-child(4){animation-delay:.15s}
+@media print{.slide{min-height:auto;page-break-after:always;padding:2rem}.nb{display:none}html{scroll-snap-type:none}}
+</style>
+</head>
+<body>
+<div class="nb">
+  <img src="https://jetwong.neocities.org/tux/messa-msbo/logo-full.svg" alt="thunder::tech" onerror="this.outerHTML='<span style=&quot;color:#fff;font-size:.85rem;font-weight:800;text-transform:lowercase&quot;>thunder<span style=&quot;color:#FF661B&quot;>::</span>tech</span>'">
+  <div class="ct" id="ctr">01 / 17</div>
+  <div class="k">← → or scroll</div>
+</div>
+
+<!-- ===== 1. TITLE ===== -->
+<section class="slide bg-d">
+  <div class="ey" style="color:var(--or)">Content Experience Audit</div>
+  <h1 style="font-size:3.8rem;">MESSA.org</h1>
+  <p class="sub" style="color:rgba(255,255,255,.5)">Your content team built strong material. Your campaigns get people to the site. What happens between the click and the answer is where members are getting lost.</p>
+  <p style="color:var(--st);font-size:.85rem;margin-top:2.5rem"><img src="https://jetwong.neocities.org/tux/messa-msbo/logo-mark.svg" alt="" style="height:16px;vertical-align:middle;margin-right:.4rem;opacity:.7" onerror="this.remove()"> <span style="color:#fff;font-weight:700">thunder::tech</span> · March 2026</p>
+  <div class="stripe"></div>
+</section>
+
+<!-- ===== 2. WHAT WE DID + AGENDA ===== -->
+<section class="slide bg-o">
+  <div class="ey" style="color:var(--or)">What We Looked At</div>
+  <h2>We walked through your site the way your members do.</h2>
+  <div class="tc" style="margin-top:.75rem">
+    <div>
+      <p class="bd">We crawled every major page on messa.org, tested your search with real member questions, checked heading structure, navigation, and mobile content experience. We traced the paths a member takes when they need to find a doctor, look up a medication, get mental health support, or sign up for Teladoc.</p>
+      <p class="bd" style="margin-top:.75rem">We also looked at what's working. There's a lot of it. The Welcome page, the mental health hub, the menopause page, and the pregnancy page are standouts. The content is genuinely good. The gaps are in how people find it and what happens when they land on it.</p>
+    
+    </div>
+    <div>
+      <div class="cw" style="border-left:3px solid var(--te)">
+        <p class="xs" style="font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--te)">What We'll Cover</p>
+        <div style="margin-top:.5rem;font-size:.85rem;line-height:1.8">
+          <strong>1.</strong> Member journeys and where they break<br>
+          <strong>2.</strong> Mobile content experience<br>
+          <strong>3.</strong> Sitewide patterns (headers, H1s, search)<br>
+          <strong>4.</strong> Hidden content and cross-linking<br>
+          <strong>5.</strong> Copy consistency<br>
+          <strong>6.</strong> Navigation restructure options<br>
+          <strong>7.</strong> What's already working<br>
+          <strong>8.</strong> Recommendations and next steps
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. JOURNEY: MENTAL HEALTH ===== -->
+<section class="slide bg-w" style="border-top:4px solid var(--cr);justify-content:flex-start;padding-top:3.5rem">
+  <div class="ey" style="color:var(--cr)">Member Journey</div>
+  <h2>A teacher looking for mental health support.</h2>
+  <p class="sm mu" style="margin-bottom:.75rem">She clicked an Instagram ad. She's stressed, burned out. She lands on Here For You.</p>
+  <div class="tc6">
+    <div>
+      <div class="js"><div class="jn">1</div><div><p class="sm"><strong>Lands on Here For You.</strong> Three member stories. Heartfelt.</p></div></div>
+      <div class="js"><div class="jn">2</div><div><p class="sm"><strong>Looks for a next step.</strong> A link to Teladoc. A button for mental health. Anything.</p></div></div>
+      <div class="js jf"><div class="jn">✗</div><div><p class="sm"><strong>Nothing.</strong> Three stories, three quotes, the footer. No links to Teladoc, NurseLine, the mental health hub, or anything actionable.</p></div></div>
+      <div style="background:rgba(210,38,48,.06);padding:.5rem .75rem;margin:.5rem 0"><p class="sm"><strong>You drove her there and she was ready.</strong> The page gave her feelings but no direction.</p></div>
+      <h3 style="color:var(--te)">The fix</h3>
+      <div class="fix"><strong>Add resource links after every story.</strong> "Learn about Medical Case Management." "Connect with Teladoc."</div>
+      <div class="fix"><strong>Add a "What can MESSA do for you?" section</strong> with pathways to Teladoc, MCM, NurseLine, the mental health hub.</div>
+      <div class="fix"><strong>All mental health ad campaigns should point to messa.org/mentalhealth</strong> — the newer, stronger page — not Here For You.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/hereforyou-desktop.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Here For You: desktop</div><div class="u">messa.org/hereforyou/</div></div></div>
+      <div class="ss mob"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/hereforyou-mobile.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Mobile: header eats the screen</div><div class="u">messa.org/hereforyou/</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. JOURNEY: MEDICATION ===== -->
+<section class="slide bg-o">
+  <div class="ey" style="color:var(--cr)">Member Journey</div>
+  <h2>A paraprofessional checking if her medication is covered.</h2>
+  <div class="tc6" style="margin-top:.75rem">
+    <div>
+      <div class="js"><div class="jn">1</div><div><p class="sm"><strong>Goes to Prescriptions.</strong> Good so far.</p></div></div>
+      <div class="js"><div class="jn">2</div><div><p class="sm"><strong>Has to know her plan type.</strong> ABC? Choices? Balance+? Essentials?</p></div></div>
+      <div class="js"><div class="jn">3</div><div><p class="sm"><strong>Has to know her tier.</strong> 3-Tier? 5-Tier?</p></div></div>
+      <div class="js"><div class="jn">4</div><div><p class="sm"><strong>Downloads a 127-page PDF.</strong> Opens it. Ctrl+F.</p></div></div>
+      <div class="js jf"><div class="jn">✗</div><div><p class="sm"><strong>Four decision points before the actual task.</strong> The Rx Plans page has <strong style="color:var(--cr)">53 PDF links</strong>.</p></div></div>
+      <h3 style="color:var(--te)">The fix</h3>
+      <div class="fix"><strong>Add a "Which plan am I on?" helper</strong> at the top. Members can check the plan tier printed on their MESSA card without logging in.</div>
+      <div class="fix"><strong>Add plain-language descriptions above each plan section.</strong> The pregnancy page already does this well with plan-specific accordions.</div>
+      <!-- MESSA Card concept -->
+      <div style="background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem;margin-top:.75rem">
+        <p class="xs" style="font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--te);margin-bottom:.4rem">Concept: MESSA Card Helper</p>
+        <div style="background:var(--of);border-radius:6px;padding:.75rem;border:1px solid #ccc;position:relative">
+          <p style="font-size:.72rem;font-weight:800;color:var(--sl)">MESSA MEMBER CARD</p>
+          <p style="font-size:.68rem;color:var(--st);margin-top:.2rem">Member: Jane Smith</p>
+          <p style="font-size:.68rem;color:var(--st)">ID: 123456789</p>
+          <p style="font-size:.68rem;margin-top:.2rem"><strong style="color:var(--or)">Plan: MESSA ABC · 3-Tier Rx</strong></p>
+          <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--cr);font-size:1.3rem;font-weight:900">← </div>
+        </div>
+        <p class="xs mu" style="margin-top:.4rem">"Look at your MESSA card. Your plan tier is printed right here."</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/rxplans-desktop.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Rx Plans: PDF wall</div><div class="u">messa.org/rxplans/</div></div></div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/plans-thumbnails.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Plans: no descriptions</div><div class="u">messa.org/plans-services/</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. JOURNEY: TELADOC ===== -->
+<section class="slide bg-w" style="justify-content:flex-start;padding-top:3.5rem">
+  <div class="ey" style="color:var(--cr)">Member Journey</div>
+  <h2>A bus driver trying to register for Teladoc.</h2>
+  <div class="tc6" style="margin-top:.75rem">
+    <div>
+      <div class="js"><div class="jn">1</div><div><p class="sm"><strong>Finds the Teladoc page.</strong> Navigation works here.</p></div></div>
+      <div class="js"><div class="jn">2</div><div><p class="sm"><strong>Massive hero image.</strong> Nice, but no register button visible.</p></div></div>
+      <div class="js"><div class="jn">3</div><div><p class="sm"><strong>Reads features.</strong> 24/7 Care, Mental Health, Virtual Primary Care. No button.</p></div></div>
+      <div class="js"><div class="jn">4</div><div><p class="sm"><strong>Wants to know cost.</strong> Hidden in a FAQ accordion.</p></div></div>
+      <div class="js jf"><div class="jn">5</div><div><p class="sm"><strong>"Go To Teladoc" is at the very bottom.</strong> The thing he came to do is the last thing on the page.</p></div></div>
+      <h3 style="color:var(--te)">The fix</h3>
+      <div class="fix"><strong>CTA at the top, not the bottom.</strong> A sticky CTA bar on mobile with the phone number (800-835-2362) and a "Get Started" button that stays visible as they scroll.</div>
+      <div class="fix"><strong>Separate CTA per service section.</strong> "Start 24/7 Care" after that section. "Schedule a Therapy Visit" after mental health. Each with its price right there: $10 copay for Balance+, $20 for Choices, etc.</div>
+      <div class="fix"><strong>Mental health coaching is free.</strong> That word doesn't appear until deep in the page. Lead with it.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/teladoc-desktop.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Teladoc: big hero, no CTA</div><div class="u">messa.org/teladoc/</div></div></div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/teladoc-faq.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Cost hidden in FAQ</div><div class="u">messa.org/teladoc/ (FAQ)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. MOBILE CONTENT EXPERIENCE ===== -->
+<section class="slide bg-s">
+  <div class="ey" style="color:var(--go)">Mobile Content Experience</div>
+  <h2>Most of your members are on their phones.</h2>
+  <p class="sub" style="color:rgba(255,255,255,.5);margin-bottom:1.5rem">Teachers checking benefits during lunch. Bus drivers looking something up between routes. The mobile experience is where the hero-size problem and the PDF problem hit hardest.</p>
+  <div class="tc3">
+    <div>
+      <div class="ss mob"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/mobile-homepage.png" onerror="this.remove()"><div class="ph"><div class="l">Homepage</div><div class="d">Portal login dominates</div></div></div>
+      <p class="xs mu" style="margin-top:.5rem;color:rgba(255,255,255,.4)">The entire first screen is the carousel and login. Content is several swipes down.</p>
+    </div>
+    <div>
+      <div class="ss mob"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/mobile-rxplans.png" onerror="this.remove()"><div class="ph"><div class="l">Rx Plans</div><div class="d">53 PDF links on a phone</div></div></div>
+      <p class="xs mu" style="margin-top:.5rem;color:rgba(255,255,255,.4)">PDF links are nearly impossible to use on mobile. Can't search inside them, can't scan them.</p>
+    </div>
+    <div>
+      <div class="ss mob"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/mobile-teladoc.png" onerror="this.remove()"><div class="ph"><div class="l">Teladoc</div><div class="d">Hero before CTA</div></div></div>
+      <p class="xs mu" style="margin-top:.5rem;color:rgba(255,255,255,.4)">A sticky CTA bar at the bottom of mobile would catch members ready to act.</p>
+    </div>
+  </div>
+  <div class="fix" style="margin-top:1.5rem;background:rgba(0,171,199,.1);border-color:var(--te)"><strong style="color:var(--te)">Recommendations:</strong> Shrink heroes so content appears in the first screen. Add sticky CTA bars on key pages (Teladoc, mental health). Convert the most-used PDFs to web pages. Test all critical paths on a phone.</div>
+</section>
+
+<!-- ===== 7. HEADERS + H1 ===== -->
+<section class="slide bg-o">
+  <div class="ey" style="color:var(--or)">Sitewide Pattern</div>
+  <h2>Your headers are hiding your content.</h2>
+  <div class="tc" style="margin-top:.75rem">
+    <div>
+      <h3>The hero problem</h3>
+      <p class="bd">Nearly every page starts with a large branded hero. Members know they're on MESSA. Their eyes skip the branding and look for content that isn't there yet because it's below the fold. On a school-issued laptop (1366×768), the entire first screen can be just the hero.</p>
+      <p class="sm mu" style="margin-top:.5rem">Affected: Here For You, Health Resources, Plans and Services, Teladoc, Menopause, Wellness Conference.</p>
+      <p class="sm" style="margin-top:.5rem"><strong>Benchmark:</strong> the first piece of actionable content should be visible without scrolling. The Welcome page already does this. That's the target.</p>
+      <div class="fix" style="margin-top:.75rem"><strong>Fix:</strong> Reduce hero sizes so content starts in the first viewport. Aim for heroes at 30-40% of screen height, not 80-100%.</div>
+    </div>
+    <div>
+      <h3>What's an H1?</h3>
+      <div class="cw" style="border-left:3px solid var(--or)">
+        <p class="sm">Every page needs a main heading that tells browsers, screen readers, and search engines what the page is about. Think of it like a <strong>chapter title in a book.</strong></p>
+        <p class="sm" style="margin-top:.5rem">Right now, <strong style="color:var(--cr)">11 of your 12 pages are missing theirs.</strong> It's like a book where every chapter starts with body text and no title. Screen readers can't announce what page the member is on. Search engines can't determine the topic. Your own site search gets confused.</p>
+        <p class="sm" style="margin-top:.5rem">This is likely a theme-level issue. One fix at the template level improves every page.</p>
+      </div>
+      <div class="fix" style="margin-top:.75rem"><strong>Fix:</strong> Add an H1 to every page. If it's an Avada theme issue, a single template change resolves it sitewide.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. SEARCH ===== -->
+<section class="slide bg-w">
+  <div class="ey" style="color:var(--or)">What Happens When Members Search</div>
+  <h2>We typed what your members would type.</h2>
+  <div class="tc6" style="margin-top:.75rem">
+    <div>
+      <table class="stb">
+        <thead><tr><th>What they searched</th><th>What came back</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>"therapy"</td><td>Hinge Health, 3-Tier Rx</td><td class="mi">No mental health page</td></tr>
+          <tr><td>"breast pump"</td><td>Pumpkin chicken chili (#2)</td><td class="mi">Recipe in results</td></tr>
+          <tr><td>"mental health"</td><td>Mental Health page</td><td class="ok">Works</td></tr>
+          <tr><td>"does messa cover therapy"</td><td>3-Tier Rx, Supplemental</td><td class="mi">Irrelevant</td></tr>
+          <tr><td>"deductible"</td><td>Blog posts about resets</td><td class="mi">No plans page</td></tr>
+          <tr><td>"find a doctor"</td><td>Vaccination article</td><td class="mi">Find Care is #2</td></tr>
+          <tr><td>"copay"</td><td>Rx plan pages</td><td class="ok">Works</td></tr>
+        </tbody>
+      </table>
+      <p class="sm mu" style="margin-top:1rem">The broken H1 structure contributes to this. Search and SEO both suffer when pages don't have clear heading hierarchies.</p>
+      <div class="fix" style="margin-top:.75rem"><strong>Fix:</strong> Improve page headings using member language. "Does MESSA cover therapy?" should be a heading on the mental health page. Longer term: a search plugin (Relevanssi or SearchWP) would dramatically improve results.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/search-breastpump.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">"breast pump" → chili recipe</div><div class="u">messa.org/?s=breast+pump</div></div></div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/search-therapy.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">"does messa cover therapy"</div><div class="u">messa.org/?s=does+messa+cover+therapy</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. HIDDEN CONTENT + CROSS-LINKING ===== -->
+<section class="slide bg-o">
+  <div class="ey" style="color:var(--or)">Your Best Pages Are Invisible</div>
+  <h2>Great content with no front door.</h2>
+  <div class="tc6" style="margin-top:.75rem">
+    <div>
+      <div class="fi"><strong style="color:var(--te)">Mental Health hub</strong> (messa.org/mentalhealth/) — Multiple pathways, 988 crisis line, covers in-person and virtual. <strong>Not in the nav.</strong></div>
+      <div class="fi"><strong style="color:var(--te)">Menopause page</strong> (messa.org/menopause/) — Clear structure, Hinge Health and Ovia links. <strong>Not in the nav.</strong></div>
+      <div class="fi"><strong style="color:var(--te)">Hinge Health</strong> (messa.org/hingehealth/) — $0 cost, menopause care, pelvic health. <strong>Not in Health Resources dropdown.</strong></div>
+      <div class="fi"><strong style="color:var(--te)">Discover You</strong> — wellness content buried under About, next to board of trustees.</div>
+      <div class="fi"><strong>Cross-linking barely exists.</strong> Hinge Health has a menopause section but doesn't link to the menopause page. The pregnancy page mentions postpartum mental health 6 times but never links to the mental health hub. The field rep finder appears on only 2 pages sitewide.</div>
+      <h3 style="color:var(--te);margin-top:.5rem">The fix</h3>
+      <div class="fix"><strong>Add mental health, menopause, and Hinge Health to the Health Resources nav.</strong> Move Discover You out of About. Move Blue 365 and Ambassador Program out of Health Resources (they're miscategorized).</div>
+      <div class="fix"><strong>Build cross-links between related pages.</strong> Add the field rep finder to Contact, Here For You, mental health, menopause, and Welcome.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/mentalhealth-desktop.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Mental Health (not in nav)</div><div class="u">messa.org/mentalhealth/</div></div></div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/nav-healthresources.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Health Resources nav</div><div class="u">messa.org (hover nav)</div></div></div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/nav-about.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">About nav: no Discover You</div><div class="u">messa.org (hover About)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. COPY CONSISTENCY ===== -->
+<section class="slide bg-w">
+  <div class="ey" style="color:var(--or)">Copy Consistency</div>
+  <h2>The small things that shape how the site feels.</h2>
+  <div class="tc" style="margin-top:.75rem">
+    <div>
+      <div class="fi"><strong>CTA text has no system.</strong> "LEARN MORE" in all caps on the homepage. "Learn more" in sentence case on Plans and Services. "CONTACT US" and "Contact Us" both appear on the About page. "Get Started" in title case on Hinge Health. Each page feels like it was built by a different person at a different time.</div>
+      <div class="fi"><strong>Tonal whiplash on the homepage.</strong> Functional all-caps blocks (LOG IN NOW, ELECTRONIC PRIOR AUTHORIZATION) sit right above warm, personal testimonials. Neither tone is wrong on its own. The jump between them is jarring.</div>
+      <div class="fi"><strong>Stale content mixed with live content.</strong> Wellness Wednesdays lists November 2025 sessions alongside March 2026 ones with no distinction. Past events should be removed or clearly marked.</div>
+    </div>
+    <div>
+      <h3 style="color:var(--te)">The fix</h3>
+      <div class="fix"><strong>A copy editing pass.</strong> Pick one CTA format (sentence case is the standard) and apply it sitewide. Review the homepage for tonal consistency.</div>
+      <div class="fix"><strong>Remove stale content.</strong> Clear past Wellness Wednesday dates. Remove or update the 1095-B tax form callout.</div>
+      <div class="fix"><strong>Build a content expiration calendar.</strong> Seasonal items (tax callouts, conference registrations, dated event lists) need a retirement date built in.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11. NAV RESTRUCTURE ===== -->
+<section class="slide bg-s">
+  <div class="ey" style="color:var(--go)">If We Could Restructure the Navigation</div>
+  <h2>One option for organizing around member needs instead of internal categories.</h2>
+  <p class="sm" style="color:rgba(255,255,255,.4);margin-bottom:1.25rem">The current split between "Plans and Services" (12 items) and "Health Resources" (12 items) doesn't match how members think. Here's one way to break it up so no dropdown is overwhelming.</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem">
+    <div class="nav-col"><h3>My Benefits</h3><p>Medical Plans<br>Dental<br>Vision<br>Prescriptions<br>Life & Disability<br>Supplemental<br>FSA<br>Plan Comparison Tool</p></div>
+    <div class="nav-col"><h3>Get Care</h3><p>Teladoc Health<br>Find a Doctor<br>NurseLine<br>Medical Case Management<br>2nd.MD<br>Hinge Health</p></div>
+    <div class="nav-col"><h3>Wellness</h3><p>Mental Health<br>Menopause<br>Pregnancy & Childbirth<br>MESSA Wellness (worksite)<br>Preventive Care & Immunizations<br>Discover You</p></div>
+    <div class="nav-col"><h3>My Account</h3><p>MyMESSA Login<br>MESSA App<br>Member Forms</p></div>
+  </div>
+  <p class="sm" style="margin-top:1rem;color:rgba(255,255,255,.35)">Page consolidation opportunity: NurseLine + Free Preventive Care + Immunizations could collapse into one "Preventive Care" page. Blue 365 moves to footer. Ambassador Program moves to About. Posters move to the Wellness worksite page. This needs a card sort or tree test with real members before implementation.</p>
+</section>
+
+<!-- ===== 12. WHAT'S WORKING ===== -->
+<section class="slide bg-w">
+  <div class="ey" style="color:var(--te)">What's Already Working</div>
+  <h2>The template for everything else.</h2>
+  <p class="sm mu" style="margin-bottom:1rem">These pages get the structure right: acknowledge the member's situation, show options, explain cost, link to the thing. Even these pages could benefit from tighter heroes, but the content approach is sound. The pregnancy page (messa.org/ohbaby/) is another standout: anchor links at the top, plan-specific accordions, a closing section that links to the service center, field rep, and app.</p>
+  <div class="tc3">
+    <div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/welcome-desktop.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Welcome / MESSA 101</div><div class="u">messa.org/welcome/</div></div></div>
+      <p class="sm" style="margin-top:.5rem"><strong>Welcome page.</strong> Content starts immediately. Clear CTAs. Surfaces the app, Teladoc, Hinge Health.</p>
+    </div>
+    <div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/mentalhealth-desktop.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Mental Health hub</div><div class="u">messa.org/mentalhealth/</div></div></div>
+      <p class="sm" style="margin-top:.5rem"><strong>Mental Health hub.</strong> Multiple pathways, 988 crisis line. Just needs to be in the nav.</p>
+    </div>
+    <div>
+      <div class="ss"><img src="https://jetwong.neocities.org/tux/messa-audit/screenshots/menopause-desktop.png" onerror="this.remove()"><div class="ph"><div class="l">Screenshot</div><div class="d">Menopause page</div><div class="u">messa.org/menopause/</div></div></div>
+      <p class="sm" style="margin-top:.5rem"><strong>Menopause page.</strong> Clear structure, connects to Hinge Health and Ovia. Not in the nav.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 13. THE QUESTION ===== -->
+<section class="slide bg-or">
+  <h1 style="font-size:2.5rem;max-width:36rem">Is this a website about <span class="ac">health</span>?<br><br>Or a website about health <span class="ac">insurance</span>?</h1>
+  <p class="sub" style="margin-top:1.5rem;color:rgba(255,255,255,.8)">The homepage is a portal launcher. Health Resources is a wellness hub. Plans and Services is an insurance desk. The answer to this question shapes what gets prioritized next.</p>
+</section>
+
+<!-- ===== 14. QUICK WINS ===== -->
+<section class="slide bg-o" style="border-top:4px solid var(--te)">
+  <div class="ey" style="color:var(--te)">Quick Wins</div>
+  <h2>Everything we just walked through, in a list.</h2>
+  <p class="sm mu" style="margin-bottom:1rem">Content team scope. No platform changes needed.</p>
+  <div class="wg">
+    <div class="wi"><div class="wn">1</div><div class="wt">Add resource links to Here For You</div></div>
+    <div class="wi"><div class="wn">11</div><div class="wt">Shrink Wellness hero on Health Resources</div></div>
+    <div class="wi"><div class="wn">2</div><div class="wt">Point mental health ads to /mentalhealth</div></div>
+    <div class="wi"><div class="wn">12</div><div class="wt">Clarify Wellness is a worksite program</div></div>
+    <div class="wi"><div class="wn">3</div><div class="wt">Move Teladoc CTA + price to top of page</div></div>
+    <div class="wi"><div class="wn">13</div><div class="wt">Reduce "What We Offer" hero on Plans</div></div>
+    <div class="wi"><div class="wn">4</div><div class="wt">Lead Teladoc mental health with "free"</div></div>
+    <div class="wi"><div class="wn">14</div><div class="wt">Make Welcome page permanent in nav</div></div>
+    <div class="wi"><div class="wn">5</div><div class="wt">Fix H1 sitewide (11 of 12 pages missing)</div></div>
+    <div class="wi"><div class="wn">15</div><div class="wt">Cross-link Hinge Health ↔ menopause</div></div>
+    <div class="wi"><div class="wn">6</div><div class="wt">Link mental health from Health Resources nav</div></div>
+    <div class="wi"><div class="wn">16</div><div class="wt">Cross-link pregnancy → mental health hub</div></div>
+    <div class="wi"><div class="wn">7</div><div class="wt">Link menopause from Health Resources nav</div></div>
+    <div class="wi"><div class="wn">17</div><div class="wt">Add field rep to Contact, Here For You, Welcome</div></div>
+    <div class="wi"><div class="wn">8</div><div class="wt">Link Hinge Health from Health Resources nav</div></div>
+    <div class="wi"><div class="wn">18</div><div class="wt">Copy editing pass: standardize CTAs</div></div>
+    <div class="wi"><div class="wn">9</div><div class="wt">Remove stale Wellness Wednesday dates</div></div>
+    <div class="wi"><div class="wn">19</div><div class="wt">Move Blue 365 + Ambassador out of Health Resources</div></div>
+    <div class="wi"><div class="wn">10</div><div class="wt">Remove or update 1095-B callout</div></div>
+    <div class="wi"><div class="wn">20</div><div class="wt">Add MESSA card plan-tier helper to Rx page</div></div>
+  </div>
+</section>
+
+<!-- ===== 15. BIGGER LIFTS ===== -->
+<section class="slide bg-w">
+  <div class="ey" style="color:var(--go)">Bigger Lifts</div>
+  <div class="tc">
+    <div>
+      <h3 style="color:var(--go)">Moderate Effort</h3>
+      <p class="sm" style="line-height:1.75;margin-top:.4rem">
+        Add "Not sure which plan?" to the homepage carousel<br>
+        Surface app download near the portal login<br>
+        Add a persistent "New to MESSA?" nav link<br>
+        Move Discover You out of About<br>
+        Add plain-language summaries above plan thumbnails<br>
+        Surface the Plan Comparison Tool prominently<br>
+        Add a step-by-step flow for disability claims<br>
+        Write short descriptions for top PDFs<br>
+        Redirect old blog posts competing with hub pages<br>
+        Build a content expiration calendar<br>
+        Improve search headings and metadata<br>
+        Consolidate: NurseLine + preventive care + immunizations into one page
+      </p>
+    </div>
+    <div>
+      <h3 style="color:var(--te)">Requires Planning or Platform Support</h3>
+      <p class="sm" style="line-height:1.75;margin-top:.4rem">
+        Sticky CTA bar on Teladoc + mental health (mobile)<br>
+        Separate CTAs per Teladoc service section<br>
+        Convert formulary drug lists to searchable web pages<br>
+        Break Plans and Services into child pages<br>
+        Simplify the poster order form<br>
+        Install a search plugin (Relevanssi or SearchWP)<br>
+        Add breadcrumbs on subpages<br>
+        Card sort or tree test on navigation labels<br>
+        Navigation restructure (see proposed option)<br>
+        Comprehensive accessibility audit<br>
+        Add XML sitemap
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 17. NEXT STEPS ===== -->
+<section class="slide bg-o">
+  <div class="ey" style="color:var(--or)">Next Steps</div>
+  <h2>Where we go from here.</h2>
+  <div class="tc" style="margin-top:1rem">
+    <div>
+      <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem"><div class="wn" style="width:2rem;height:2rem;font-size:.85rem">1</div><div><h3 style="margin-bottom:.2rem">This document</h3><p class="sm">We'll send over the detailed plain-text version with mobile content experience notes, hyperlinked quick fixes, and all screenshot references.</p></div></div>
+      <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem"><div class="wn" style="width:2rem;height:2rem;font-size:.85rem">2</div><div><h3 style="margin-bottom:.2rem">Quick wins</h3><p class="sm">Your content team can start on the 20 items that need no platform support.</p></div></div>
+    </div>
+    <div>
+      <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem"><div class="wn" style="width:2rem;height:2rem;font-size:.85rem">3</div><div><h3 style="margin-bottom:.2rem">Share data</h3><p class="sm">Heatmaps, GA4 access, call center top reasons, existing personas, field rep feedback. The more we see, the more precise the next round gets.</p></div></div>
+      <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem"><div class="wn" style="width:2rem;height:2rem;font-size:.85rem">4</div><div><h3 style="margin-bottom:.2rem">Broader presentation</h3><p class="sm">We'll present to the full team when you're ready.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="slide bg-d">
+  <div class="ey" style="color:var(--or)">Closing</div>
+  <h1 style="font-size:2.5rem;max-width:38rem">Michigan's teachers, bus drivers, paraprofessionals, and cafeteria staff deserve a site that works as hard as they do.<br><br><span class="ac" style="color:var(--te)">The content is there. Let's clear the path to it.</span></h1>
+  <p style="color:var(--st);font-size:.85rem;margin-top:2.5rem"><img src="https://jetwong.neocities.org/tux/messa-msbo/logo-mark.svg" alt="" style="height:16px;vertical-align:middle;margin-right:.4rem;opacity:.7" onerror="this.remove()"> <span style="color:#fff;font-weight:700">thunder::tech</span></p>
+  <div class="stripe"></div>
+</section>
+
+<script>
+const ss=document.querySelectorAll('.slide'),ctr=document.getElementById('ctr'),tot=ss.length,pad=n=>String(n).padStart(2,'0');
+function upd(){ctr.textContent=`${pad(Math.min(Math.round(window.scrollY/window.innerHeight)+1,tot))} / ${pad(tot)}`}
+window.addEventListener('scroll',upd);upd();
+document.addEventListener('keydown',e=>{const c=Math.round(window.scrollY/window.innerHeight);if(['ArrowDown','ArrowRight',' '].includes(e.key)){e.preventDefault();ss[Math.min(c+1,tot-1)].scrollIntoView({behavior:'smooth'})}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();ss[Math.max(c-1,0)].scrollIntoView({behavior:'smooth'})}});
+</script>
+</body>
+</html>
